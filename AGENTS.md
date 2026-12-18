@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Signed-in pages live under `src/routes/_authenticated/`; the gate `src/routes/_authenticated.tsx` is `ssr: false` because the session is stored in the browser, not in cookies.
+- Task data is read and written from the browser with the generated Lovable Cloud client under row-level security (no server functions); the query cache key is `["tasks"]` and is cleared on sign-out. Why: every row is owner-scoped, so RLS is the only access rule.
+- Task rules (overdue, statistics, views, form validation) live in `src/lib/tasks.ts` with tests in `src/test/tasks.test.ts`; components do not re-implement them.
+- A task's `assignee` of `null` means "assigned to its owner"; never store the owner's name there.
